@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+      text-align: left;
+    }
+    h1 {
+      font-size: 16px;
+      color: #333;
+      text-align: center;
+      margin-bottom: 5px;
+      margin-top: 5px;
+    }
+    #deepResearchBtn {
+      display: none; /* Hidden by default */
+      background-color: #fbbc04; /* Yellow to stand out */
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      margin: 0 auto 15px auto; /* Centers it and adds bottom margin */
+    }
+    #deepResearchBtn:hover {
+      background-color: #e3a600;
+    }
+    #exportPdfBtn {
+      background-color: #0d7f6e;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-top: 6px;
+      width: 100%;
+    }
+    #exportPdfBtn:hover {
+      background-color: #0a6a5c;
+    }
+    #exportPdfBtn:disabled {
+      background-color: #ccc;
+      cursor: default;
+    }
+    p.subtitle {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 10px; /* Reduced to make room for button */
+    }
+    #messageList {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    #messageList li {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      font-size: 13px;
+      color: #1a73e8;
+      transition: background-color 0.2s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      /* Fixed the multi-line wrapping */
+      display: block; 
+    }
+    #messageList li:hover {
+      background-color: #f1f3f4;
+      text-decoration: underline;
+    }
+    #statusMessage {
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gemini Navigator 🧭</h1>
+  <p class="subtitle">Jump to individual responses</p>
+  
+  <div id="exportContainer" style="text-align: center; margin-bottom: 10px; display: none;">
+    <button id="exportMarkdownBtn" style="background-color: #1a73e8; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; width: 100%;">📥 Export Chat &amp; Sources to Markdown</button>
+    <button id="exportPdfBtn">🖨️ Print All as PDF (with Graphics)</button>
+  </div>
+
+  <button id="deepResearchBtn" title="Jump to Deep Research Block">🔬 Found Deep Research!</button>
+  
+  <div id="statusMessage">Scanning page...</div>
+  <ul id="messageList"></ul>
+
+  <script src="popup.js"></script>
+</body>
+</html>
